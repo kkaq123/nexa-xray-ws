@@ -48,9 +48,9 @@ cat > /tmp/nginx.conf <<EOF
 # The platform runs the container as root with dropped capabilities
 # (no CAP_CHOWN/CAP_SETUID, /run not writable). Alpine nginx defaults
 # its worker to user "nginx" (uid 100) and dies chowning temp dirs
-# to it; "user root" keeps the worker as the master user instead.
+# to it, and "user root" dies on initgroups(root) without CAP_SETGID.# master_process off: single process, no worker fork, no initgroups/setuid.
 # Every path nginx writes to must live under /tmp.
-user root;
+master_process off;
 worker_processes 1;
 pid /tmp/nginx.pid;
 error_log /dev/stderr warn;

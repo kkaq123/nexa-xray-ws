@@ -50,7 +50,7 @@ cat > /tmp/nginx.conf <<EOF
 # its worker to user "nginx" (uid 100) and dies chowning temp dirs
 # to it, and "user root" dies on initgroups(root) without CAP_SETGID.# master_process off: single process, no worker fork, no initgroups/setuid.
 # Every path nginx writes to must live under /tmp.
-master_process off;
+user root; master_process off;
 worker_processes 1;
 pid /tmp/nginx.pid;
 error_log /dev/stderr warn;
